@@ -1,0 +1,72 @@
+#tank { width: 100%; }
+#tank .tank-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 46vw, 560px);
+  overflow: hidden;
+  border-bottom: 4px solid var(--black, #000);
+}
+#tank canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#tank .tank-caption {
+  min-height: 1.5em;
+  margin: 16px 0 0;
+  padding: 0 16px;
+  color: var(--black, #000);
+  font: 700 1.125rem/1.5 "Grandstander", sans-serif;
+  text-align: center;
+}
+#tank .tank-note {
+  margin: 4px 0 0;
+  padding: 0 16px;
+  color: #444;
+  font-size: .9375rem;
+  line-height: 1.5;
+  text-align: center;
+}
+#tank .tank-list {
+  max-width: 1080px;
+  margin: 24px auto 0;
+  padding: 0 16px;
+  color: var(--black, #000);
+}
+#tank .tank-list summary {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 10px 4px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+#tank .tank-list summary:focus-visible { outline: 3px solid var(--black, #000); outline-offset: 3px; }
+#tank .tank-list ol {
+  columns: 3;
+  column-gap: 40px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+#tank .tank-list li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px solid #ddd;
+  break-inside: avoid;
+}
+#tank .tank-list .place { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#tank .tank-list .sum { font-weight: 700; font-variant-numeric: tabular-nums; }
+#tank .tank-list .givers { min-width: 4.8em; color: #444; font-size: .875em; text-align: right; }
+@media (max-width: 860px) { #tank .tank-list ol { columns: 2; column-gap: 28px; } }
+@media (max-width: 600px) { #tank .tank-list ol { columns: 1; } }
